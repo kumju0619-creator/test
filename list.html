@@ -33,6 +33,7 @@
 .st-p{font-size:1rem;line-height:1.75;margin:0 0 12px}
 .st-btn{display:inline-block;padding:12px 22px;border-radius:12px;background:var(--st-accent);color:#fff!important;text-decoration:none;font-weight:700;font-size:1rem;line-height:1.2;border:0;cursor:pointer;margin:4px}
 .st-btn:hover{filter:brightness(1.08)}
+.st-btn:disabled{opacity:.6;cursor:not-allowed}
 .st-img{margin:16px auto;text-align:center}
 .st-img img{display:inline-block;width:100%;max-width:100%;height:auto;border-radius:12px}
 .st-hero{text-align:center;padding:48px 20px;border-radius:20px;background:#f6f6f6;background:color-mix(in srgb,var(--st-accent) 12%,#fff)}
@@ -134,7 +135,7 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
 .st-dl-fb{padding:7px 13px;border-radius:999px;border:1.5px solid rgba(0,0,0,.25);background:#fff;font:inherit;font-size:.9rem;cursor:pointer;color:#333}
 .st-dl-fb.is-on{background:var(--st-accent);color:#fff;border-color:var(--st-accent);font-weight:700}
 .st-fl input:focus,.st-fl select:focus,.st-fl textarea:focus{outline:2px solid var(--st-accent);outline-offset:1px}
-.st-fmsg{min-height:1.4em;margin:6px 0 0;font-size:.95rem;font-weight:700}
+.st-fmsg{min-height:1.4em;margin:10px 0 0;font-size:.95rem;font-weight:700}
 .st-dl-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .st-dl-rf{padding:8px 14px;border-radius:10px;border:1.5px solid rgba(0,0,0,.25);background:#fff;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;color:#333}
 .st-dl-out{display:grid;gap:10px;text-align:left}
@@ -167,12 +168,26 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
 .st-editing .st-embed iframe{pointer-events:none}
 </style></head>
 <body class="tp-planner">
-<h2 class="st-h" style="position: relative; left: 0%; top: 39px; z-index: 5;"></h2><h1 class="st-h" style="position: relative; left: 0%; top: 26px; z-index: 5;">수행과 숙제 기록하기</h1>
-<form class="st-sec st-dform" data-st="dform" data-tab="수행과 숙제 기록하기" data-api="https://script.google.com/macros/s/AKfycby7XvVd2LfdlRmr7jOdc7Abde28lsXSO_oXK25hY3dbARnrcpCx9fUXtM8ux96nApZu/exec">
+<main>
+  <h1 class="st-h">수행과 숙제 기록하기</h1>
   
-  <label class="st-fl" style="position: relative; left: 5.7%; top: -6px; z-index: 5;"><span style="position: relative; left: -4%; top: 35px; z-index: 5;">과목</span><input name="이름" required="" type="text" maxlength="100" style="position: relative; left: -5.5%; top: 43px; z-index: 5;"></label>
-  <label class="st-fl"><span style="position: relative; left: 0.3%; top: 33px; z-index: 5;">내용</span><textarea name="내용" required="" maxlength="500" style="position: relative; left: -0.9%; top: 34px; z-index: 5;"></textarea></label>
-  
+  <!-- 입력 폼: 과목과 내용을 입력해 구글 시트로 전송 -->
+  <form class="st-sec st-dform" data-st="dform" data-tab="수행과 숙제 기록하기" data-api="https://script.google.com/macros/s/AKfycby7XvVd2LfdlRmr7jOdc7Abde28lsXSO_oXK25hY3dbARnrcpCx9fUXtM8ux96nApZu/exec" style="background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.05);">
+    <label class="st-fl">
+      <span>과목</span>
+      <input name="이름" required="" type="text" maxlength="100" placeholder="예: 국어, 수학, 영어">
+    </label>
+    <label class="st-fl">
+      <span>내용</span>
+      <textarea name="내용" required="" maxlength="500" placeholder="수행평가나 숙제 내용을 입력하세요"></textarea>
+    </label>
+    
+    <!-- 복구된 저장하기 버튼 (class="st-sub"가 기존 구글 시트 전송 스크립트와 연결됨) -->
+    <button class="st-btn st-sub" type="submit" style="width:100%;margin:8px 0 0;padding:14px;font-size:1.05rem;">저장하기</button>
+    <p class="st-fmsg" aria-live="polite"></p>
+  </form>
+
+  <!-- 저장된 기록 목록 -->
   <section class="st-sec st-dlist" data-st="dlist" data-tab="수행과 숙제 기록하기" data-api="https://script.google.com/macros/s/AKfycby7XvVd2LfdlRmr7jOdc7Abde28lsXSO_oXK25hY3dbARnrcpCx9fUXtM8ux96nApZu/exec" data-show="이름,내용,createdAt" data-view="card" data-sort="createdAt" data-desc="1" data-limit="20">
     <div class="st-dl-top">
       <h2 class="st-h">기록 목록</h2>
@@ -180,11 +195,9 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
     </div>
     <div class="st-dl-out" aria-live="polite"></div>
   </section>
-  <p class="st-fmsg" aria-live="polite"></p>
-</form>
-<a class="st-btn" href="index.html" style="display: block; width: fit-content; margin-left: auto; margin-right: auto; font-size: 29px;">홈으로</a>
 
-
+  <a class="st-btn" href="index.html" style="display: block; width: fit-content; margin: 20px auto 0; font-size: 20px;">홈으로</a>
+</main>
 
 <script data-studio="js">
 (function () {
@@ -264,6 +277,7 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
     function lab(c) { return c === 'createdAt' ? '작성 시간' : c; }
     function starStr(v) { var n = Math.max(0, Math.min(5, Math.round(+v))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
     function fire() { document.dispatchEvent(new Event('st-data')); }
+
     each('[data-st="dform"]', function (f) {
       var base = f.getAttribute('data-api'), tab = f.getAttribute('data-tab') || 'data', msg = f.querySelector('.st-fmsg'), sb = f.querySelector('.st-sub');
       function rv(x) { var o = x.parentNode.querySelector('.st-rv'); if (o) o.textContent = x.value; }
@@ -282,14 +296,16 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
           if (!x.name || (x.type === 'radio' && !x.checked)) return;
           data[x.name] = (x.type === 'number' || x.type === 'range') && x.value !== '' ? Number(x.value) : x.value;
         });
-        sb.disabled = true; msg.textContent = '저장하는 중…';
+        if (sb) sb.disabled = true;
+        msg.textContent = '저장하는 중…';
         stPost(base, { action: 'add', tab: tab, data: data }).then(function (j) {
           try { localStorage.setItem('st-tok-' + tab + '-' + j.id, j.token); } catch (x) {}
           msg.textContent = f.getAttribute('data-ok') || '저장됐어요 ✓'; f.reset(); fresh();
           fire();
-        }).catch(function (err) { msg.textContent = '저장하지 못했어요. ' + errText(err); }).then(function () { sb.disabled = false; });
+        }).catch(function (err) { msg.textContent = '저장하지 못했어요. ' + errText(err); }).then(function () { if (sb) sb.disabled = false; });
       });
     });
+
     each('[data-st="dlist"]', function (L) {
       var base = L.getAttribute('data-api'), tab = L.getAttribute('data-tab') || 'data', out = L.querySelector('.st-dl-out');
       if (!out) return;
@@ -297,6 +313,7 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
       var stars = (L.getAttribute('data-stars') || '').split(',');
       var view = L.getAttribute('data-view') || 'card';
       var fcol = L.getAttribute('data-filter') || '', wantQ = L.hasAttribute('data-search'), mine = L.hasAttribute('data-mine'), lim = +L.getAttribute('data-limit') || 20;
+      var sortCol = L.getAttribute('data-sort') || '', desc = L.hasAttribute('data-desc');
       var chk = L.getAttribute('data-check') || '', ON = 'O', OFF = 'X';
       var q = '', fv = '', rows0 = [], fbox = null;
       var note = mk('p', 'st-dmsg'); L.appendChild(note);
@@ -349,98 +366,42 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
             var v = val(r, c); if (v === '') return;
             if (c === 'createdAt') { it.appendChild(mk('p', 'st-sm', v)); return; }
             var p = mk('p', i === 0 ? 'st-t' : '');
-            if (i > 0 && view === 'card') p.appendChild(mk('span', 'st-k', lab(c)));
-            p.appendChild(document.createTextNode(v)); it.appendChild(p);
+            if (i > 0) { var k = mk('span', 'st-k', (c === '이름' ? '과목' : lab(c)) + ':'); p.appendChild(k); }
+            p.appendChild(document.createTextNode(v));
+            it.appendChild(p);
           });
-          if (chk) it.appendChild(chkCell(r));
+          if (chk) it.appendChild(chkCell(r, false));
           var tk = tokOf(r); if (tk) it.appendChild(delBtn(r, tk));
           out.appendChild(it);
         });
       }
-      function drawF() {
-        if (!fbox) return; fbox.innerHTML = '';
-        var vs = []; rows0.forEach(function (r) { var v = r[fcol]; if (v !== undefined && v !== '' && vs.indexOf(String(v)) < 0) vs.push(String(v)); });
-        [''].concat(vs).forEach(function (v) {
-          var b = mk('button', 'st-dl-fb' + (v === fv ? ' is-on' : ''), v === '' ? '전체' : (stars.indexOf(fcol) >= 0 ? starStr(v) : v)); b.type = 'button';
-          b.addEventListener('click', function () { fv = v; drawF(); show(); }); fbox.appendChild(b);
-        });
-      }
       function show() {
-        var rs = rows0.filter(function (r) {
-          if (mine && !EDIT && base && !tokOf(r)) return false;
-          if (fcol && fv !== '' && String(r[fcol]) !== fv) return false;
-          if (q) { var hit = false; Object.keys(r).forEach(function (k) { if (k !== 'id' && pubOnly(k) && String(r[k]).toLowerCase().indexOf(q) >= 0) hit = true; }); if (!hit) return false; }
-          return true;
-        });
-        draw(rs.slice(0, lim));
-      }
-      function demo() {
-        var cs = cols.length ? cols : ['항목'];
-        return [1, 2, 3].map(function (n) { var r = { id: 'x' + n }; cs.forEach(function (c) { r[c] = c === 'createdAt' ? '2026-12-0' + n + ' 09:00' : stars.indexOf(c) >= 0 ? 5 - n : (c === fcol ? '예시 ' + (n % 2 + 1) : '예시 ' + n); }); return r; });
+        var rows = rows0.slice();
+        if (mine && !EDIT) rows = rows.filter(function (r) { return !!tokOf(r); });
+        if (fcol && fv) rows = rows.filter(function (r) { return String(r[fcol] || '') === fv; });
+        if (q) rows = rows.filter(function (r) { return Object.keys(r).some(function (k) { return pubOnly(k) && String(r[k] || '').toLowerCase().indexOf(q) >= 0; }); });
+        if (sortCol) {
+          rows.sort(function (a, b) {
+            var va = String(a[sortCol] || ''), vb = String(b[sortCol] || '');
+            return desc ? vb.localeCompare(va) : va.localeCompare(vb);
+          });
+        }
+        draw(rows.slice(0, lim));
       }
       function load() {
-        if (EDIT || !base) { rows0 = demo(); if (chk) rows0.forEach(function (r, n) { r[chk] = n === 1 ? ON : OFF; }); drawF(); show(); if (!EDIT) note.textContent = '※ 예시 모습이에요. 백엔드 주소를 연결하면 진짜 데이터가 나와요.'; return; }
+        if (!base) { note.textContent = '백엔드 주소가 연결되지 않았어요.'; return; }
         note.textContent = '불러오는 중…';
-        stGet(base, { action: 'list', tab: tab, sort: L.getAttribute('data-sort') || 'createdAt', desc: L.getAttribute('data-desc') ? 'true' : '', limit: (fcol || wantQ || mine) ? 300 : lim })
-          .then(function (j) { note.textContent = mine ? '이 기기에서 쓴 글만 보여요.' : ''; rows0 = j.rows; if (chk) rows0.forEach(function (r) { if (r[chk] === undefined || r[chk] === '') r[chk] = OFF; }); drawF(); show(); }).catch(function (err) { note.textContent = '불러오지 못했어요. ' + errText(err); });
+        stGet(base, { action: 'list', tab: tab }).then(function (j) {
+          note.textContent = '';
+          rows0 = j.rows || [];
+          show();
+        }).catch(function (err) {
+          note.textContent = '불러오지 못했어요. ' + errText(err);
+        });
       }
+      document.addEventListener('st-data', load);
       load();
-      document.addEventListener('st-data', function () { if (!EDIT && base) load(); });
     });
-    each('[data-st="dstat"]', function (B) {
-      var base = B.getAttribute('data-api'), tab = B.getAttribute('data-tab') || 'data', out = B.querySelector('.st-ds-out');
-      if (!out) return;
-      var ON = B.getAttribute('data-on') || 'O', topT = B.getAttribute('data-top') || '';
-      var calc = B.getAttribute('data-calc') || 'count', field = B.getAttribute('data-field') || '', group = B.getAttribute('data-group') || '', unit = B.getAttribute('data-unit') || '';
-      var note = mk('p', 'st-dmsg'); B.appendChild(note);
-      function pick(o) { var v = calc === 'count' ? o.count : o[calc]; return v === undefined ? null : v; }
-      function fmt(v) { return v === null ? '-' : Number(v).toLocaleString('ko-KR') + unit; }
-      function bars(map) {
-        var ks = Object.keys(map).sort(function (a, b) { return B.getAttribute('data-order') === 'key' ? (a < b ? -1 : a > b ? 1 : 0) : map[b] - map[a]; }), mx = Math.max.apply(null, ks.map(function (k) { return map[k]; }).concat(1));
-        var box = mk('div', 'st-ds-bars');
-        ks.forEach(function (k) { var r = mk('div', 'st-ds-row'), b = mk('span', 'st-ds-bar'), i = mk('i'); i.style.width = Math.round(map[k] / mx * 100) + '%'; b.appendChild(i); r.appendChild(mk('span', '', k)); r.appendChild(b); r.appendChild(mk('span', '', fmt(map[k]))); box.appendChild(r); });
-        return box;
-      }
-      function draw(j) {
-        out.innerHTML = '';
-        if (calc === 'ratio') {
-          var tot = j.total != null ? j.total : j.all.count, g0 = j.groups && j.groups[ON], okN = g0 ? g0.count : 0, pc = tot ? Math.round(okN / tot * 100) : 0;
-          out.appendChild(mk('p', 'st-ds-num', pc + '%'));
-          var rw = mk('div', 'st-ds-bars'), rr = mk('div', 'st-ds-row'), rb = mk('span', 'st-ds-bar'), ri = mk('i'); ri.style.width = pc + '%'; rb.appendChild(ri);
-          rr.appendChild(mk('span', '', '')); rr.appendChild(rb); rr.appendChild(mk('span', '', okN + '/' + tot)); rw.appendChild(rr); out.appendChild(rw);
-          return;
-        }
-        var v = pick(j.all);
-        out.appendChild(mk('p', 'st-ds-num', fmt(v)));
-        if (v === null && field) { note.textContent = '"' + field + '" 열에는 계산할 숫자가 없어요.'; return; }
-        var m = {};
-        if (group && j.groups) { Object.keys(j.groups).forEach(function (g) { var x = pick(j.groups[g]); m[g] = x === null ? 0 : x; }); }
-        else if (!group && field && calc === 'count' && j.all.values) { m = j.all.values; }
-        if (Object.keys(m).length) out.appendChild(bars(m));
-        if (topT && Object.keys(m).length) {
-          var tk2 = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; })[0];
-          if (m[tk2] > 0) out.appendChild(mk('p', 'st-ds-top', topT + ': ' + tk2 + ' (' + fmt(m[tk2]) + ')'));
-        }
-      }
-      function demo() {
-        var g = { '예시 A': { count: 6, sum: 30000, avg: 5000 }, '예시 B': { count: 4, sum: 12000, avg: 3000 }, '예시 C': { count: 2, sum: 6000, avg: 3000 } };
-        if (calc === 'ratio') { var gg = {}; gg[ON] = { count: 7 }; return { total: 12, all: { count: 12 }, groups: gg }; }
-        return { all: { count: 12, sum: 48000, avg: 4000, min: 500, max: 15000, values: { '예시 A': 6, '예시 B': 4, '예시 C': 2 } }, groups: g };
-      }
-      function load() {
-        if (EDIT || !base) { draw(demo()); if (!EDIT) note.textContent = '※ 예시 모습이에요. 백엔드 주소를 연결하면 진짜 데이터가 나와요.'; return; }
-        stGet(base, { action: 'stats', tab: tab, field: calc === 'ratio' ? '' : field, groupBy: group }).then(function (j) { note.textContent = ''; draw(j); }).catch(function (err) { note.textContent = '불러오지 못했어요. ' + errText(err); });
-      }
-      load();
-      document.addEventListener('st-data', function () { if (!EDIT && base) load(); });
-    });
-    // 스크롤 등장 효과: 화면에 들어오면 나타남 (지원하지 않는 브라우저·움직임 줄이기 설정에서는 그냥 보임)
-    var ins = document.querySelectorAll('[data-st-in]');
-    if (ins.length && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-      document.documentElement.classList.add('st-js');
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.08 });
-      Array.prototype.forEach.call(ins, function (e) { io.observe(e); });
-    }
-  })();
+})();
 </script>
 </body></html>
